@@ -83,6 +83,16 @@ a:hover{text-decoration:underline}
 .screen-caption{font-size:11px;color:#888;text-align:center;margin-top:6px;font-style:italic}
 </style>
 
+<style>
+.sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:720px){.sheet-grid{grid-template-columns:1fr}}
+.filtre-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtre{font-family:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px;border:1px solid #d6d9e0;background:#fff;color:#0F2072;cursor:pointer}
+.filtre span{display:inline-block;margin-left:4px;padding:0 7px;border-radius:10px;background:#F0F0F2;font-size:11px}
+.filtre.on{background:#0F2072;border-color:#0F2072;color:#fff}
+.filtre.on span{background:rgba(255,255,255,.2)}
+.filtre:focus-visible{outline:2px solid #22BABB;outline-offset:2px}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -96,16 +106,27 @@ a:hover{text-decoration:underline}
 </div>
 <div class="container">
   <div class="section">
+    <div class="filtre-bar" role="group" aria-label="Filtrer par statut"><button type="button" class="filtre on" data-f="TOUS">Tous <span>22</span></button><button type="button" class="filtre" data-f="STANDARD">Standard <span>11</span></button><button type="button" class="filtre" data-f="OPTION">Option <span>4</span></button><button type="button" class="filtre" data-f="A VENIR">À venir <span>7</span></button></div>
     <div class="card-grid" style="grid-template-columns:1fr;gap:24px">
-      <div class="card" style="padding:0;overflow:hidden;border-top:4px solid #5DB476">
+      <div class="card rubrique" style="padding:0;overflow:hidden;border-top:4px solid #5DB476">
       <div style="padding:20px 24px 16px;border-bottom:1px solid #eee">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
           <span style="font-size:20px">📰</span>
           <span class="badge badge-diffusion" style="font-size:13px;padding:4px 12px">Diffusion</span>
+          <span class="rub-count" style="margin-left:auto;font-size:12px;color:#888">11 écrans</span>
         </div>
         <div style="font-size:13px;color:#555">Suivre et comprendre les résultats et l'évolution de vos tirages par parution.</div>
       </div>
-      <div style="padding:16px 20px"><div class="card" style="padding:16px 20px;margin-bottom:12px">
+      <div class="sheet-grid" style="padding:16px 20px"><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Synthèse DG - Comparaison multi-titres</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Chiffres clés comparés par titre, marque et pôle, avec une synthèse envoyée par email à la direction générale.</div>
+                </div>
+                <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-SynthDG</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Synthèse - Evolution du portefeuille</div>
@@ -114,7 +135,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Synthèse-</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Evolution de la diffusion</div>
@@ -123,7 +144,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Evoluti</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Collecteur</div>
@@ -132,7 +153,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Collect</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Mode règlement</div>
@@ -141,7 +162,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Modereg</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Durée montant</div>
@@ -150,7 +171,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Dureemo</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Calendrier de parution</div>
@@ -159,7 +180,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Calendr</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Géographie</div>
@@ -168,7 +189,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Geograp</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="OPTION" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Déclaration OJD</div>
@@ -177,7 +198,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-OJD</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E6F1FB;color:#1F4E79">OPTION</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="OPTION" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Ventes au numéro</div>
@@ -186,16 +207,26 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-VAN</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E6F1FB;color:#1F4E79">OPTION</span>
               </div>
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Ventes numériques - Stores</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Suivi des ventes numériques via les stores.</div>
+                </div>
+                <!-- <span class="badge badge-diffusion" style="white-space:nowrap">qlik-aide-Store</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
             </div></div>
-    </div><div class="card" style="padding:0;overflow:hidden;border-top:4px solid #22BABB">
+    </div><div class="card rubrique" style="padding:0;overflow:hidden;border-top:4px solid #22BABB">
       <div style="padding:20px 24px 16px;border-bottom:1px solid #eee">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
           <span style="font-size:20px">🔍</span>
           <span class="badge badge-analyse" style="font-size:13px;padding:4px 12px">Analyse</span>
+          <span class="rub-count" style="margin-left:auto;font-size:12px;color:#888">7 écrans</span>
         </div>
         <div style="font-size:13px;color:#555">Analyser l'évolution de votre portefeuille d'abonnements et mesurer vos performances.</div>
       </div>
-      <div style="padding:16px 20px"><div class="card" style="padding:16px 20px;margin-bottom:12px">
+      <div class="sheet-grid" style="padding:16px 20px"><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Recrutement</div>
@@ -204,7 +235,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Recrute</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Réabonnement</div>
@@ -213,7 +244,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Reabonn</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Annulations</div>
@@ -222,7 +253,7 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Annulat</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="STANDARD" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Attrition</div>
@@ -231,7 +262,25 @@ a:hover{text-decoration:underline}
                 <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Attr</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E1F5EE;color:#0F6E56">STANDARD</span>
               </div>
-            </div><div class="card" style="padding:16px 20px;margin-bottom:12px">
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Portefeuille</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Composition du portefeuille à date : engagé / non engagé, tacite reconduction, avec ou sans prélèvement.</div>
+                </div>
+                <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Portef</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Echéancier</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Abonnements arrivant à échéance (carte bancaire et ADD) par période, et CA à risque associé.</div>
+                </div>
+                <!-- <span class="badge badge-analyse" style="white-space:nowrap">qlik-aide-Echeanc</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="OPTION" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Rentabilité</div>
@@ -241,15 +290,16 @@ a:hover{text-decoration:underline}
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E6F1FB;color:#1F4E79">OPTION</span>
               </div>
             </div></div>
-    </div><div class="card" style="padding:0;overflow:hidden;border-top:4px solid #EF9F27">
+    </div><div class="card rubrique" style="padding:0;overflow:hidden;border-top:4px solid #EF9F27">
       <div style="padding:20px 24px 16px;border-bottom:1px solid #eee">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
           <span style="font-size:20px">🎯</span>
           <span class="badge badge-marketing" style="font-size:13px;padding:4px 12px">Marketing</span>
+          <span class="rub-count" style="margin-left:auto;font-size:12px;color:#888">4 écrans</span>
         </div>
         <div style="font-size:13px;color:#555">Monitorer votre base clients, segmenter et identifier vos leviers de croissance.</div>
       </div>
-      <div style="padding:16px 20px"><div class="card" style="padding:16px 20px;margin-bottom:12px">
+      <div class="sheet-grid" style="padding:16px 20px"><div class="card sheet-card" data-statut="OPTION" style="padding:16px 20px;margin:0">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
                 <div>
                   <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Leviers de croissance</div>
@@ -257,6 +307,33 @@ a:hover{text-decoration:underline}
                 </div>
                 <!-- <span class="badge badge-marketing" style="white-space:nowrap">qlik-aide-Levi</span> -->
                 <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#E6F1FB;color:#1F4E79">OPTION</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Prédiction comportementale</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Répartition de vos abonnés par probabilité de churn, de réabonnement ou de réactivation, et CA en jeu.</div>
+                </div>
+                <!-- <span class="badge badge-marketing" style="white-space:nowrap">qlik-aide-VBScore</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Changement de tarif</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Simulation de l'effet d'une hausse de prix : CA gagné, abonnés perdus, gain net.</div>
+                </div>
+                <!-- <span class="badge badge-marketing" style="white-space:nowrap">qlik-aide-VBTarif</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
+              </div>
+            </div><div class="card sheet-card" data-statut="A VENIR" style="padding:16px 20px;margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#0F2072;margin-bottom:4px">Prévision A+1</div>
+                  <div style="font-size:12px;color:#666;line-height:1.5">Volume de recrutement nécessaire pour atteindre votre objectif de portefeuille l'an prochain, selon le type d'abonnement et l'ancienneté.</div>
+                </div>
+                <!-- <span class="badge badge-marketing" style="white-space:nowrap">qlik-aide-VBPrev</span> -->
+                <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;background:#F0F0F2;color:#6B6B73">À VENIR</span>
               </div>
             </div></div>
     </div>
@@ -271,4 +348,16 @@ a:hover{text-decoration:underline}
   </div>
 </div>
 <footer class="footer">DataLab par <strong style="color:#fff">CustomerLine</strong> &nbsp;·&nbsp; <a href="mailto:support_datalab@customerline.fr">support_datalab@customerline.fr</a></footer>
+<script>
+document.querySelectorAll('.filtre').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.dataset.f;
+  document.querySelectorAll('.filtre').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.rubrique').forEach(function(r){
+    var n=0;
+    r.querySelectorAll('.sheet-card').forEach(function(c){var ok=(f==='TOUS'||c.dataset.statut===f);c.style.display=ok?'':'none';if(ok)n++;});
+    r.style.display=n?'':'none';
+    var c=r.querySelector('.rub-count');if(c)c.textContent=n+(n>1?' écrans':' écran');
+  });
+});});
+</script>
 </body></html>
